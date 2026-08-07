@@ -1,0 +1,35 @@
+pipeline_node:
+  ros__parameters:
+
+    # ---------- 话题名 ----------
+    lidar_topic: "/lidar/points"
+    imu_topic: "/imu/data"
+    camera_topic: "/camera/image_raw"
+    output_topic: "/sensor_pipeline/fused_output"
+
+    # ---------- 队列 (thread_safe_queue) ----------
+    # 每个阶段之间传递数据用的队列容量上限
+    queue_capacity: 100
+    # 队列满时的策略: block | drop_oldest | drop_newest
+    queue_full_policy: "drop_oldest"
+
+    # ---------- 线程池 (processor_worker，通用) ----------
+    thread_pool_size: 4
+    task_queue_capacity: 200
+
+    # ---------- filter_processor ----------
+    enable_filter: true
+    filter_window_size: 5
+    outlier_threshold: 2.0
+
+    # ---------- fusion_processor ----------
+    enable_fusion: true
+    # 多传感器时间戳对齐的容差窗口，超过这个时间差不参与本次融合
+    sync_time_tolerance_ms: 50
+
+    # ---------- stats_processor ----------
+    enable_stats: true
+    stats_publish_rate_hz: 1.0
+
+    # ---------- 通用 ----------
+    output_frame_id: "base_link"
