@@ -1,5 +1,6 @@
 #include "sensor_pipeline/filter_processor.hpp"
 
+
 #include <cmath>
 #include <numeric>
 #include <type_traits>
@@ -65,10 +66,14 @@ bool FilterProcessor::is_outlier(const std::string & sensor_id, double value)
   }
   const double stddev = std::sqrt(sq_sum / window.size());
 
-  constexpr double kEpsilon = 1e-9;     //
+  constexpr double kEpsilon = 1e-9;
+  // stddev 接近 0 说明信号本身高度稳定（如静止 IMU 的重力读数、静态场景雷达距离），
+  // 此时不应用绝对阈值判定离群——浮点数计算的微小抖动会被误判为离群点，
+  // 并且一旦误判会导致窗口永久停止更新（见下方 !outlier 才更新窗口的逻辑），
+  // 造成后续所有帧被永久拒绝。方差过小时直接放行更合理。
   const bool outlier = (stddev > kEpsilon)
-    ? (std::abs(value - mean) > outlier_threshold_ * stddev)   //
-    : (std::abs(value - mean) > kEpsilon);
+    ? (std::abs(value - mean) > outlier_threshold_ * stddev)
+    : false;
 
   if (!outlier) {
     // 只有正常值才更新窗口，避免离群点污染后续的判定基线

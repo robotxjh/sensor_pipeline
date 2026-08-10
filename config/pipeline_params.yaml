@@ -25,7 +25,7 @@ pipeline_node:
     # ---------- fusion_processor ----------
     enable_fusion: true
     # 多传感器时间戳对齐的容差窗口，超过这个时间差不参与本次融合
-    sync_time_tolerance_ms: 50
+    sync_time_tolerance_ms: 50.0
 
     # ---------- stats_processor ----------
     enable_stats: true
