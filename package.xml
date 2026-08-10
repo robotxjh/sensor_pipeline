@@ -15,6 +15,7 @@
   <depend>rclcpp</depend>
   <depend>sensor_msgs</depend>
   <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
   
   <!--在融合或转换中不涉及坐标变换，先注释掉 -->
   <!-- <depend>tf2</depend>

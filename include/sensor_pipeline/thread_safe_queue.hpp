@@ -137,4 +137,4 @@ namespace sensor_pipeline
     bool shutdown_{false};
     };
 
-}  // namespace sensor_pipeline
+} 

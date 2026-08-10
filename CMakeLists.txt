@@ -14,6 +14,7 @@ find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(std_msgs REQUIRED)
+find_package(geometry_msgs REQUIRED)
 
 # 如果后续代码涉及坐标变换，请取消下面几行的注释
 # find_package(tf2 REQUIRED)
@@ -48,6 +49,7 @@ ament_target_dependencies(${PROJECT_NAME}
   rclcpp
   sensor_msgs
   std_msgs
+  geometry_msgs
   # tf2
   # tf2_ros
   # tf2_geometry_msgs
@@ -63,6 +65,7 @@ ament_target_dependencies(pipeline_main
   rclcpp
   sensor_msgs
   std_msgs
+  geometry_msgs
 )
 
 # ==========================================
@@ -100,7 +103,7 @@ if(BUILD_TESTING)
   # 测试编排层 pipeline
   ament_add_gtest(test_pipeline test/test_pipeline.cpp)
   target_link_libraries(test_pipeline ${PROJECT_NAME})
-  ament_target_dependencies(test_pipeline rclcpp)
+  ament_target_dependencies(test_pipeline rclcpp sensor_msgs)
 
   # 测试转换器 converter
   ament_add_gtest(test_converter test/test_converter.cpp)
