@@ -13,6 +13,7 @@
 
 ## 架构
 
+```
 Gazebo 仿真
 │ /scan (LaserScan) /imu (Imu) /camera/image_raw (Image)
 ▼
@@ -32,6 +33,7 @@ PipelineNode
 ▼
 /sensor_pipeline/fused_output (geometry_msgs/PoseStamped)
 
+```
 
 ## 技术要点
 
